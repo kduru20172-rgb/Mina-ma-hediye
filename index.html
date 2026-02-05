@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Mina’ya Özel 🎂</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: #6b0f1a; /* BORDO */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+#kutlama {
+    display: none;
+    text-align: center;
+    color: white;
+    animation: fadeIn 1.5s ease-in;
+}
+
+h1 {
+    font-size: 48px;
+}
+
+p {
+    font-size: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: #b11226;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.85);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+.kalp {
+    position: absolute;
+    font-size: 13px;
+    animation: uc 4s linear infinite;
+}
+
+@keyframes uc {
+    from {bottom: -30px; opacity: 1;}
+    to {bottom: 100%; opacity: 0;}
+}
+</style>
+</head>
+<body>
+
+<div id="baslangic">
+    <button onclick="basla()"> Sürprizi Açar mısın bebisimm - Duru </button>
+</div>
+
+<div id="kutlama">
+    <h1> İyi ki doğdun ballı çöreğim seni çok seviyorum artık bu hediyeyi saklarsın.. 
+    <p>  <strong>        
+        Sevgilerle.. - Duru <3
+    </p>
+    <p>— Mina'ma hediyedir.</p>
+</div>
+
+<script>
+function basla() {
+    document.getElementById("baslangic").style.display = "none";
+    document.getElementById("kutlama").style.display = "block";
+
+    setInterval(() => {
+        const kalp = document.createElement("div");
+        kalp.className = "kalp";
+
+        // Siyah & kırmızı kalp karışık
+        const renkler = ["❤️", "🖤"];
+        kalp.innerHTML = renkler[Math.floor(Math.random() * renkler.length)];
+
+        kalp.style.left = Math.random() * 100 + "vw";
+        kalp.style.fontSize = (20 + Math.random() * 20) + "px";
+        document.body.appendChild(kalp);
+
+        setTimeout(() => kalp.remove(), 4000);
+    }, 250);
+}
+</script>
+
+</body>
+</html>
